@@ -10,7 +10,7 @@ TASK=$(curl -s -X POST "$API/generate" \
   -H "Content-Type: application/json" \
   -d '{
     "prompt": "Isometric cutaway of a cozy ramen shop at night, neon signs, ultra detailed",
-    "model": "pro",
+    "model": "v3",
     "quality": "2k",
     "aspect_ratio": "1:1"
   }')

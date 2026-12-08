@@ -7,7 +7,7 @@ const task = await fetch(`${API}/generate`, {
   headers: { ...headers, "Idempotency-Key": crypto.randomUUID() },
   body: JSON.stringify({
     prompt: "Product shot of a matte black headphone on a marble pedestal, soft studio light",
-    model: "pro",          // "nano-banana-3" as soon as it is live on Runblob
+    model: "v3",           // Nano Banana 3; also "pro", "v2_1", "v2", "v2_lite"
     quality: "2k",
     aspect_ratio: "4:5",
   }),

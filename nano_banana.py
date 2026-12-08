@@ -5,7 +5,7 @@ One file, one dependency (`requests`). Copy it into your project or install from
     from nano_banana import NanoBanana
 
     nb = NanoBanana()                                  # reads RUNBLOB_API_KEY
-    image = nb.generate("A glass greenhouse on moss, morning light", model="pro", quality="2k")
+    image = nb.generate("A glass greenhouse on moss, morning light", model="v3", quality="2k")
     print(image["result_image_url"])
 
 Get an API key: https://runblob.io/?utm_source=github&utm_medium=code&utm_campaign=nano-banana-3-api&utm_content=docstring&utm_term=nano-banana-3-api&rb_cl=gh-nb3-api
@@ -22,10 +22,11 @@ import requests
 
 BASE_URL = "https://platform.runblob.io/v1/gemini"
 
-# Models live on Runblob today. "nano-banana-3" is added the day it goes live on Runblob (see README).
-MODELS = ("pro", "v2_1", "v2", "v2_lite", "standard")
+# Models live on Runblob. "v3" = Nano Banana 3 (aliases "nano-banana-3", "nb3").
+MODELS = ("v3", "pro", "v2_1", "v2", "v2_lite", "standard")
 QUALITIES = ("standard", "2k", "4k")
-ASPECT_RATIOS = ("auto", "21:9", "16:9", "4:3", "3:2", "1:1", "9:16", "3:4", "2:3", "5:4", "4:5")
+ASPECT_RATIOS = ("auto", "21:9", "16:9", "4:3", "3:2", "1:1", "9:16", "3:4", "2:3", "5:4", "4:5",
+                 "8:1", "4:1", "1:4", "1:8")  # the last four: v3 and v2_1 only
 TERMINAL = ("completed", "failed")
 
 
@@ -59,12 +60,12 @@ class NanoBanana:
                                   detail if isinstance(detail, str) else None)
         return response.json()
 
-    def submit(self, prompt: str, *, model: str = "pro", quality: str = "standard", aspect_ratio: str = "auto",
+    def submit(self, prompt: str, *, model: str = "v3", quality: str = "standard", aspect_ratio: str = "auto",
                images: Iterable[str] | None = None, temperature: float | None = None,
                callback_url: str | None = None, idempotency_key: str | None = None) -> dict[str, Any]:
         """Create a task. Returns {"task_uuid", "status": "pending", "price"} without waiting.
 
-        images: reference/edit images as https URLs or base64 strings (up to 10 for pro / v2 models, 20 MB each).
+        images: reference/edit images as https URLs or base64 strings (up to 8 for v3, 10 for pro / v2 models, 20 MB each).
         idempotency_key: retrying with the same key never creates (or charges) a second task.
         """
         body: dict[str, Any] = {"prompt": prompt, "model": model, "quality": quality, "aspect_ratio": aspect_ratio}

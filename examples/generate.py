@@ -9,7 +9,7 @@ from nano_banana import NanoBanana, download  # noqa: E402
 nb = NanoBanana()
 image = nb.generate(
     "A tiny glass greenhouse on a mossy forest floor, morning light, macro photo",
-    model="pro",          # Nano Banana Pro; "nano-banana-3" as soon as it is live on Runblob
+    model="v3",           # Nano Banana 3; also "pro", "v2_1", "v2", "v2_lite"
     quality="2k",         # standard | 2k | 4k
     aspect_ratio="16:9",
 )

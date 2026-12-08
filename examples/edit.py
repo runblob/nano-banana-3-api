@@ -17,8 +17,8 @@ if not source:
 nb = NanoBanana()
 image = nb.edit(
     "Keep the subject and composition exactly; change the lighting to a warm golden-hour sunset",
-    images=[source],      # up to 10 reference images for Pro / 2.x
-    model="pro",
+    images=[source],      # up to 8 reference images for Nano Banana 3 (10 for Pro / 2.x)
+    model="v3",
     quality="2k",
 )
 print(image["result_image_url"])

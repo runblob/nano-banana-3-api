@@ -1,20 +1,21 @@
 # Nano Banana 3 API — Python, Node.js and cURL examples (Gemini Nano Banana 3)
 
 [![Get API key](https://img.shields.io/badge/Get%20API%20key-runblob.io-111827?style=flat-square)](https://runblob.io/?utm_source=github&utm_medium=readme&utm_campaign=nano-banana-3-api&utm_content=badge&utm_term=nano-banana-3-api&rb_cl=gh-nb3-api)
-[![Nano Banana 3](https://img.shields.io/badge/Nano%20Banana%203-coming%20to%20Runblob-f5c518?style=flat-square)](#nano-banana-3-on-runblob)
+[![Nano Banana 3](https://img.shields.io/badge/Nano%20Banana%203-live%20on%20Runblob%20from%20%240.0070-f5c518?style=flat-square)](#nano-banana-3-on-runblob)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg?style=flat-square)](https://www.python.org/)
 
 **Nano Banana 3 API** client and examples: generate and edit images with Google's **Nano Banana 3** (`gemini-nano-banana-3`), **Nano Banana Pro** and **Nano Banana 2 / 2.1** through one REST API and one API key — [Runblob](https://runblob.io/?utm_source=github&utm_medium=readme&utm_campaign=nano-banana-3-api&utm_content=intro&utm_term=nano-banana-3-api&rb_cl=gh-nb3-api).
 
 - Python client in one file (`nano_banana.py`), Node.js and cURL examples
-- Text-to-image, image editing, multi-image composition (up to 10 reference images)
-- 1K / 2K / 4K output, 11 aspect ratios, webhooks, idempotent retries
+- Nano Banana 3 is live: `"model": "v3"`, **from $0.0070 per image** depending on your plan
+- Text-to-image, image editing, multi-image composition (up to 8 reference images on Nano Banana 3, 10 on Pro / 2.x)
+- 1K / 2K / 4K output, up to 14 aspect ratios (8:1 … 1:8), webhooks, idempotent retries
 - Pay as you go, no subscription; cards, crypto and Russian cards / SBP accepted
 
 <p align="center"><img src="assets/compare/nano-banana-3-info.jpg" width="49%" alt="Nano Banana 3 example: infographic with clean text"> <img src="assets/compare/nano-banana-3-city.jpg" width="49%" alt="Nano Banana 3 example: aerial photo of a coastal city"><br><sub>Made with Nano Banana 3 — <a href="#nano-banana-3-vs-nano-banana-pro-vs-21-vs-2--same-prompt-comparison">see the full same-prompt comparison with Nano Banana Pro, 2.1, 2 and Lite</a></sub></p>
 
-> **Status — December 8, 2026:** Google released Nano Banana 3 today. It is coming to Runblob next, and Runblob will launch it **cheaper than Google's own API price** ($0.0336 per 1K image). Until the switch, every example here runs on **Nano Banana Pro** — change one line (`model=`) when Nano Banana 3 goes live. [Launch status / get notified →](https://runblob.io/en/models/nano-banana-3?utm_source=github&utm_medium=readme&utm_campaign=nano-banana-3-api&utm_content=status&utm_term=nano-banana-3-api&rb_cl=gh-nb3-api)
+> **Nano Banana 3 is live on Runblob.** Use `"model": "v3"` — 1K, 2K and 4K, 14 aspect ratios plus `auto`, up to 8 reference images. Price **from $0.0070 per image**, depending on your plan — Google charges $0.0336 per 1K image. No Google Cloud account, pay as you go. [Try Nano Banana 3 →](https://runblob.io/en/models/nano-banana-3?utm_source=github&utm_medium=readme&utm_campaign=nano-banana-3-api&utm_content=status&utm_term=nano-banana-3-api&rb_cl=gh-nb3-api)
 
 ---
 
@@ -40,11 +41,14 @@
 | --- | --- |
 | Google model id | `gemini-nano-banana-3` |
 | Google release | December 8, 2026 (Gemini API, paid tier only — no free tier) |
-| On Runblob | coming next — this repository is updated the day it goes live |
-| Runblob launch price | below Google's list price of $0.0336 / 1K image |
-| Live on Runblob today | Nano Banana Pro, Nano Banana 2.1, Nano Banana 2, Nano Banana 2 Lite, Nano Banana |
+| On Runblob | **live** — `"model": "v3"` (aliases `nano-banana-3`, `nb3`) |
+| Runblob price | **from $0.0070 per image**, depending on your plan (Google: $0.0336 / 1K image) |
+| Resolution | `standard` (1K), `2k`, `4k` — 4K is native, no upscaling step |
+| Aspect ratios | `auto`, `8:1`, `4:1`, `21:9`, `16:9`, `3:2`, `4:3`, `5:4`, `1:1`, `4:5`, `3:4`, `2:3`, `9:16`, `1:4`, `1:8` |
+| Reference images | up to 8 (JPEG, PNG, WEBP, ≤ 20 MB each) |
+| Also on Runblob | Nano Banana Pro, Nano Banana 2.1, Nano Banana 2, Nano Banana 2 Lite, Nano Banana |
 
-Star or watch this repository to see the switch: the client, examples and tables below get the Nano Banana 3 model name and its new modes (transparency, layers, SVG, masks, 8K) the same day.
+Every example in this repository uses Nano Banana 3 (`v3`). Text-to-image and image editing work today; Google's special output modes (transparency, layers, SVG, masks, 8K) are not exposed in the Runblob API yet — star or watch the repository to see them added.
 
 ## What's new in Nano Banana 3
 
@@ -73,22 +77,23 @@ Google's official Gemini API price for `gemini-nano-banana-3` (paid tier, Decemb
 
 | Resolution | Google Gemini API | Runblob |
 | --- | --- | --- |
-| 1K | $0.0336 | launch price below Google |
-| 2K | $0.0504 | launch price below Google |
-| 4K | $0.113 | launch price below Google |
-| 8K | $0.3402 | launch price below Google |
+| 1K | $0.0336 | **from $0.0070**, depends on plan |
+| 2K | $0.0504 | available, price depends on plan |
+| 4K | $0.113 | available, price depends on plan |
+| 8K | $0.3402 | — |
 
-Live on Runblob today — price per image, from:
+All Nano Banana models on Runblob — price per image, from:
 
 | Model | 1K | 2K | 4K |
 | --- | --- | --- | --- |
+| **Nano Banana 3 (`v3`)** | **$0.0070** | ✓ | ✓ |
 | Nano Banana Pro (`pro`) | **$0.013** | **$0.015** | **$0.018** |
 | Nano Banana 2.1 (`v2_1`) | **$0.010** | **$0.011** | **$0.015** |
 | Nano Banana 2 (`v2`) | **$0.010** | **$0.011** | **$0.0128** |
 | Nano Banana 2 Lite (`v2_lite`) | **$0.006** | — | — |
 | Nano Banana (`standard`) | **$0.0065** | — | — |
 
-Prices on the Runblob Pro tier (up to −77%). Pay as you go, no subscription; a failed generation is refunded automatically. Current prices: [runblob.io](https://runblob.io/?utm_source=github&utm_medium=readme&utm_campaign=nano-banana-3-api&utm_content=pricing&utm_term=nano-banana-3-api&rb_cl=gh-nb3-api).
+Prices on the Runblob Pro tier (up to −77%); Nano Banana 3 starts at $0.0070 and the exact price depends on your plan. Pay as you go, no subscription; a failed generation is refunded automatically. Current prices: [runblob.io](https://runblob.io/?utm_source=github&utm_medium=readme&utm_campaign=nano-banana-3-api&utm_content=pricing&utm_term=nano-banana-3-api&rb_cl=gh-nb3-api).
 
 ## Quick start (Python)
 
@@ -107,7 +112,7 @@ nb = NanoBanana()  # reads RUNBLOB_API_KEY
 
 image = nb.generate(
     "A tiny glass greenhouse on a mossy forest floor, morning light, macro photo",
-    model="pro",          # Nano Banana Pro today → Nano Banana 3 as soon as it is live
+    model="v3",           # Nano Banana 3 · also "pro", "v2_1", "v2", "v2_lite"
     quality="2k",         # standard (1K) | 2k | 4k
     aspect_ratio="16:9",
 )
@@ -118,13 +123,13 @@ print(image["result_image_url"])
 
 ## Image editing
 
-Pass up to 10 reference images (https URLs or base64) to edit a photo, keep a character consistent, or combine several images:
+Pass up to 8 reference images on Nano Banana 3 (10 on Pro / 2.x) — https URLs or base64 — to edit a photo, keep a character consistent, or combine several images:
 
 ```python
 image = nb.edit(
     "Keep the subject and composition exactly; change the lighting to a warm golden-hour sunset",
     images=["https://example.com/photo.jpg"],
-    model="pro",
+    model="v3",
     quality="2k",
 )
 ```
@@ -138,7 +143,7 @@ const headers = { Authorization: `Bearer ${process.env.RUNBLOB_API_KEY}`, "Conte
 const task = await fetch(`${API}/generate`, {
   method: "POST",
   headers,
-  body: JSON.stringify({ prompt: "Product shot of matte black headphones on marble", model: "pro", quality: "2k" }),
+  body: JSON.stringify({ prompt: "Product shot of matte black headphones on marble", model: "v3", quality: "2k" }),
 }).then((r) => r.json());
 // poll GET `${API}/generations/${task.task_uuid}` until status is "completed" → result_image_url
 ```
@@ -151,9 +156,9 @@ Full example: [`examples/generate.mjs`](examples/generate.mjs).
 curl -X POST https://platform.runblob.io/v1/gemini/generate \
   -H "Authorization: Bearer $RUNBLOB_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"prompt": "Isometric cutaway of a cozy ramen shop at night", "model": "pro", "quality": "2k", "aspect_ratio": "1:1"}'
+  -d '{"prompt": "Isometric cutaway of a cozy ramen shop at night", "model": "v3", "quality": "2k", "aspect_ratio": "1:1"}'
 
-# → {"task_uuid": "…", "status": "pending", "price": "0.0150"}
+# → {"task_uuid": "…", "status": "pending", "price": "…"}   # your plan's price
 
 curl https://platform.runblob.io/v1/gemini/generations/TASK_UUID \
   -H "Authorization: Bearer $RUNBLOB_API_KEY"
@@ -178,11 +183,11 @@ Request body:
 | Field | Required | Values |
 | --- | --- | --- |
 | `prompt` | yes | 1–4000 characters |
-| `model` | no | `pro`, `v2_1`, `v2`, `v2_lite`, `standard` (default) — Nano Banana 3 added at launch |
-| `quality` | no | `standard` (1K), `2k`, `4k` — 2K/4K on `pro`, `v2`, `v2_1` |
-| `aspect_ratio` | no | `auto` (default), `21:9`, `16:9`, `4:3`, `3:2`, `1:1`, `9:16`, `3:4`, `2:3`, `5:4`, `4:5` |
-| `images` | no | reference / edit images: https URLs or base64; up to 10 (`pro`, `v2`, `v2_1`, `v2_lite`), 4 (`standard`); JPEG, PNG, WEBP ≤ 20 MB |
-| `temperature` | no | `0.0`–`1.0`, default `0.7` |
+| `model` | no | `v3` (Nano Banana 3; aliases `nano-banana-3`, `nb3`), `pro`, `v2_1`, `v2`, `v2_lite`, `standard` (default) |
+| `quality` | no | `standard` (1K), `2k`, `4k` — 2K/4K on `v3`, `pro`, `v2`, `v2_1` |
+| `aspect_ratio` | no | `auto` (default), `21:9`, `16:9`, `4:3`, `3:2`, `1:1`, `9:16`, `3:4`, `2:3`, `5:4`, `4:5`; plus `8:1`, `4:1`, `1:4`, `1:8` on `v3` and `v2_1` |
+| `images` | no | reference / edit images: https URLs or base64; up to 8 (`v3`), 10 (`pro`, `v2`, `v2_1`, `v2_lite`), 4 (`standard`); JPEG, PNG, WEBP ≤ 20 MB |
+| `temperature` | no | `0.0`–`1.0`, default `0.7` (ignored by `v3`) |
 | `callback_url` | no | webhook URL, called once on `completed` or `failed` |
 
 Header `Idempotency-Key: <uuid>` makes retries safe: the same key returns the same task and is charged once.
@@ -202,13 +207,13 @@ Errors: `400` invalid input · `401` bad key · `402` `INSUFFICIENT_CREDITS` · 
 | Mask editing | yes | prompt only | prompt only |
 | Upscale existing image | 2K / 4K / 8K | — | — |
 | Best for | precise editing, brand assets, design files | photoreal quality, text in images | fast, cheap bulk generation |
-| On Runblob | coming next | live | live |
+| On Runblob | **live**, from $0.0070 | live, from $0.013 | live, from $0.010 |
 
 ## Nano Banana 3 vs Nano Banana Pro vs 2.1 vs 2 — same prompt comparison
 
 Five prompts written in the style of Google's Nano Banana 3 demos — stickers, typography, detail, infographics, brand colour — each run **once, unedited** on **Nano Banana 3** and on every Nano Banana model live on Runblob, on December 8, 2026.
 
-- **Nano Banana 3** images were made in the **Gemini app** (Nano Banana 3 is not on the Runblob API yet): first result, no retries, only resized for the web.
+- **Nano Banana 3** images were made in the **Gemini app** on release day, before the model went live on the Runblob API: first result, no retries, only resized for the web.
 - **Nano Banana Pro / 2.1 / 2 / 2 Lite** images were made through the Runblob API; prices are per image on the Runblob Pro tier.
 
 ### Sticker sheet
@@ -217,7 +222,7 @@ Five prompts written in the style of Google's Nano Banana 3 demos — stickers, 
 
 <table>
 <tr>
-<td colspan="2" align="center"><img src="assets/compare/nano-banana-3-stickers.jpg" alt="Nano Banana 3 — sticker sheet" width="100%"><br><b>Nano Banana 3</b> · Gemini app · Google API $0.0336+ → <a href="#nano-banana-3-on-runblob">cheaper on Runblob soon</a></td>
+<td colspan="2" align="center"><img src="assets/compare/nano-banana-3-stickers.jpg" alt="Nano Banana 3 — sticker sheet" width="100%"><br><b>Nano Banana 3</b> · Gemini app · <a href="#nano-banana-3-on-runblob">on Runblob from $0.0070</a></td>
 </tr>
 <tr>
 <td width="50%" align="center"><img src="assets/compare/nano-banana-stickers-pro.jpg" alt="Nano Banana Pro — sticker sheet" width="100%"><br><b>Nano Banana Pro</b> · 2K · from $0.015</td>
@@ -239,7 +244,7 @@ Beyond this test, Nano Banana 3 can return every sticker as a **transparent PNG*
 
 <table>
 <tr>
-<td colspan="2" align="center"><img src="assets/compare/nano-banana-3-poster.jpg" alt="Nano Banana 3 — Swiss-style poster with text" width="100%"><br><b>Nano Banana 3</b> · Gemini app · Google API $0.0336+ → <a href="#nano-banana-3-on-runblob">cheaper on Runblob soon</a></td>
+<td colspan="2" align="center"><img src="assets/compare/nano-banana-3-poster.jpg" alt="Nano Banana 3 — Swiss-style poster with text" width="100%"><br><b>Nano Banana 3</b> · Gemini app · <a href="#nano-banana-3-on-runblob">on Runblob from $0.0070</a></td>
 </tr>
 <tr>
 <td width="50%" align="center"><img src="assets/compare/nano-banana-poster-pro.jpg" alt="Nano Banana Pro — Swiss-style poster with text" width="100%"><br><b>Nano Banana Pro</b> · 2K · from $0.015</td>
@@ -261,7 +266,7 @@ Beyond this test, Nano Banana 3 exports a poster as a **layered SVG** with live 
 
 <table>
 <tr>
-<td colspan="2" align="center"><img src="assets/compare/nano-banana-3-city.jpg" alt="Nano Banana 3 — aerial photo of a coastal city" width="100%"><br><b>Nano Banana 3</b> · Gemini app · Google API $0.0336+ → <a href="#nano-banana-3-on-runblob">cheaper on Runblob soon</a></td>
+<td colspan="2" align="center"><img src="assets/compare/nano-banana-3-city.jpg" alt="Nano Banana 3 — aerial photo of a coastal city" width="100%"><br><b>Nano Banana 3</b> · Gemini app · <a href="#nano-banana-3-on-runblob">on Runblob from $0.0070</a></td>
 </tr>
 <tr>
 <td width="50%" align="center"><img src="assets/compare/nano-banana-city-pro.jpg" alt="Nano Banana Pro — aerial photo of a coastal city" width="100%"><br><b>Nano Banana Pro</b> · 2K · from $0.015</td>
@@ -283,7 +288,7 @@ Beyond this test, Nano Banana 3 goes up to **8K** (native 1K/2K, built-in upscal
 
 <table>
 <tr>
-<td colspan="2" align="center"><img src="assets/compare/nano-banana-3-info.jpg" alt="Nano Banana 3 — infographic How a banana ripens" width="100%"><br><b>Nano Banana 3</b> · Gemini app · Google API $0.0336+ → <a href="#nano-banana-3-on-runblob">cheaper on Runblob soon</a></td>
+<td colspan="2" align="center"><img src="assets/compare/nano-banana-3-info.jpg" alt="Nano Banana 3 — infographic How a banana ripens" width="100%"><br><b>Nano Banana 3</b> · Gemini app · <a href="#nano-banana-3-on-runblob">on Runblob from $0.0070</a></td>
 </tr>
 <tr>
 <td width="50%" align="center"><img src="assets/compare/nano-banana-info-pro.jpg" alt="Nano Banana Pro — infographic How a banana ripens" width="100%"><br><b>Nano Banana Pro</b> · 2K · from $0.015</td>
@@ -305,7 +310,7 @@ Beyond this test, Nano Banana 3 can ground infographics in **Google Search** for
 
 <table>
 <tr>
-<td colspan="2" align="center"><img src="assets/compare/nano-banana-3-mug.jpg" alt="Nano Banana 3 — orange ceramic mug product photo" width="100%"><br><b>Nano Banana 3</b> · Gemini app · Google API $0.0336+ → <a href="#nano-banana-3-on-runblob">cheaper on Runblob soon</a></td>
+<td colspan="2" align="center"><img src="assets/compare/nano-banana-3-mug.jpg" alt="Nano Banana 3 — orange ceramic mug product photo" width="100%"><br><b>Nano Banana 3</b> · Gemini app · <a href="#nano-banana-3-on-runblob">on Runblob from $0.0070</a></td>
 </tr>
 <tr>
 <td width="50%" align="center"><img src="assets/compare/nano-banana-mug-pro.jpg" alt="Nano Banana Pro — orange ceramic mug product photo" width="100%"><br><b>Nano Banana Pro</b> · 2K · from $0.015</td>
@@ -324,20 +329,20 @@ Exact colour is where Nano Banana 3's **edit modes** come in: **brand control** 
 | Text & layout | best | very good | good, fine print slips | very good | good |
 | Photorealism | best | very good | good | very good | fair (1K) |
 | Follows every detail | very good | very good | good | very good | fair |
-| Transparency, layers, SVG, masks, 8K | yes | — | — | — | — |
-| Price per image | Google $0.0336+ · Runblob: lower, soon | from $0.013 | from $0.010 | from $0.010 | from $0.006 |
+| Transparency, layers, SVG, masks, 8K | yes (Gemini API; not in Runblob API yet) | — | — | — | — |
+| Price per image | Runblob from $0.0070 · Google $0.0336+ | from $0.013 | from $0.010 | from $0.010 | from $0.006 |
 
-**Nano Banana 3** is the new quality leader and the only one with transparency, layers, SVG, masks and 8K. Until it is live on Runblob, use **Nano Banana Pro** for text and layouts and **Nano Banana 2 / 2.1** for near-Pro quality at a lower price; **2 Lite** is the cheapest way to draft. Switching to Nano Banana 3 will be the same request with a new `model` value.
+**Nano Banana 3** is the new quality leader, and it is live on Runblob from $0.0070 per image — the same request with `"model": "v3"`. **Nano Banana Pro** stays a safe choice for text and layouts, **Nano Banana 2 / 2.1** give near-Pro quality at a lower price, and **2 Lite** is the cheapest way to draft.
 
 Run the same prompts yourself: [`examples/generate.py`](examples/generate.py) — swap the prompt and `model=`.
 
 ## FAQ
 
 **Is there a Nano Banana 3 API?**
-Yes. Google released it on December 8, 2026 as `gemini-nano-banana-3` in the Gemini API (paid tier). Runblob adds it next, at a price below Google's.
+Yes. Google released it on December 8, 2026 as `gemini-nano-banana-3` in the Gemini API (paid tier). It is live on Runblob too: `"model": "v3"`, from $0.0070 per image depending on your plan.
 
 **How much does the Nano Banana 3 API cost?**
-At Google: $0.0336 (1K), $0.0504 (2K), $0.113 (4K), $0.3402 (8K) per image. On Runblob it launches below those prices.
+At Google: $0.0336 (1K), $0.0504 (2K), $0.113 (4K), $0.3402 (8K) per image. On Runblob: from $0.0070 per image, depending on your plan.
 
 **Is Nano Banana 3 free?**
 Not in the API: Google offers no free tier for `gemini-nano-banana-3`. The Gemini app has limited free use for people 18+.
@@ -346,10 +351,10 @@ Not in the API: Google offers no free tier for `gemini-nano-banana-3`. The Gemin
 Yes — with a Runblob API key: one REST call, no GCP project, no billing setup with Google.
 
 **Does it make transparent PNGs, layers and SVG?**
-Nano Banana 3 does all three natively; they appear in this client at launch on Runblob.
+Nano Banana 3 does all three natively in the Gemini API. The Runblob API serves text-to-image and image editing with Nano Banana 3 today; these modes are not exposed yet.
 
 **What can I use right now?**
-Nano Banana Pro and Nano Banana 2 / 2.1 — the same request, the same code. When Nano Banana 3 is live, change `model=`.
+Nano Banana 3 (`v3`), Nano Banana Pro and Nano Banana 2 / 2.1 / 2 Lite — the same request, the same code; only `model` changes.
 
 **Is Nano Banana 3 better than Nano Banana Pro?**
 In our same-prompt test — yes on typography, infographics and photorealism, and it adds transparency, layers, SVG, masks and 8K that Pro does not have. See the images in the [comparison](#nano-banana-3-vs-nano-banana-pro-vs-21-vs-2--same-prompt-comparison).
@@ -366,11 +371,12 @@ Yes: Runblob accepts crypto and Russian bank cards / SBP besides regular cards.
 
 **Nano Banana 3** — новая модель Google для генерации и редактирования изображений (вышла 8 декабря 2026): 8K, прозрачный PNG, разбор картинки на слои, слоёный SVG с редактируемым текстом, правка по маске, апскейл до 8K.
 
-- **Nano Banana 3 API на Runblob** появится следующей — **дешевле официальной цены Google** ($0,0336 за картинку 1K).
-- Уже сейчас доступны Nano Banana Pro (от $0,013), Nano Banana 2.1 и 2 (от $0,010) — тот же запрос, тот же код, меняется только `model`.
+- **Nano Banana 3 API уже доступна на Runblob:** `"model": "v3"`, **от $0,0070 за картинку** в зависимости от тарифа (у Google — $0,0336 за 1K).
+- 1K, 2K и 4K, 14 соотношений сторон и `auto`, до 8 референсов.
+- Также доступны Nano Banana Pro (от $0,013), Nano Banana 2.1 и 2 (от $0,010) — тот же запрос, тот же код, меняется только `model`.
 - Без подписки, оплата по факту. Принимаем российские карты, СБП и криптовалюту — без зарубежной карты и без аккаунта Google Cloud.
 - Ошибочные генерации возвращаются на баланс автоматически.
-- [Страница Nano Banana 3 на Runblob — статус запуска и демо](https://runblob.io/ru/models/nano-banana-3?utm_source=github&utm_medium=readme&utm_campaign=nano-banana-3-api&utm_content=ru-page&utm_term=nano-banana-3-api&rb_cl=gh-nb3-api)
+- [Nano Banana 3 на Runblob — попробовать и цены](https://runblob.io/ru/models/nano-banana-3?utm_source=github&utm_medium=readme&utm_campaign=nano-banana-3-api&utm_content=ru-page&utm_term=nano-banana-3-api&rb_cl=gh-nb3-api)
 - [Сравнение Nano Banana 3 с Nano Banana Pro, 2.1, 2 и 2 Lite на одинаковых промптах](#nano-banana-3-vs-nano-banana-pro-vs-21-vs-2--same-prompt-comparison) — стикеры, постер с текстом, фото города, инфографика, точный цвет.
 
 [Получить API-ключ →](https://runblob.io/?utm_source=github&utm_medium=readme&utm_campaign=nano-banana-3-api&utm_content=ru-cta&utm_term=nano-banana-3-api&rb_cl=gh-nb3-api)
@@ -379,7 +385,7 @@ Yes: Runblob accepts crypto and Russian bank cards / SBP besides regular cards.
 
 ## Related
 
-- [Nano Banana 3 on Runblob](https://runblob.io/en/models/nano-banana-3?utm_source=github&utm_medium=readme&utm_campaign=nano-banana-3-api&utm_content=related-page&utm_term=nano-banana-3-api&rb_cl=gh-nb3-api) — launch status, official demos · [runblob/nano-banana-3](https://github.com/runblob/nano-banana-3) — guide, price, examples, prompts and FAQ
+- [Nano Banana 3 on Runblob](https://runblob.io/en/models/nano-banana-3?utm_source=github&utm_medium=readme&utm_campaign=nano-banana-3-api&utm_content=related-page&utm_term=nano-banana-3-api&rb_cl=gh-nb3-api) — try it, prices, official demos · [runblob/nano-banana-3](https://github.com/runblob/nano-banana-3) — guide, price, examples, prompts and FAQ
 - [runblob/agent-skills](https://github.com/runblob/agent-skills) — Nano Banana, GPT Image, Kling, Seedance in Claude Code, Cursor, Codex and 15+ agents
 - [runblob/cli](https://github.com/runblob/cli) — `npx runblob` image and video generation from the terminal, MCP server
 - Runblob MCP server: `https://mcp.runblob.io` — Nano Banana in Claude, Cursor and any MCP client
